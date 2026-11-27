@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="旅策 · 结构化旅行攻略规划">
+  <title>旅策 TripWise · 下一站，想去哪里？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/integrations.css">
+  <link rel="stylesheet" href="/polish.css">
+  <link rel="stylesheet" href="/detail.css?v=10">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-action="home" aria-label="返回首页"><span class="brand-mark">✦</span><span>TRIPWISE</span></button>
+    <nav><button data-scroll="planner">开始规划</button><button data-action="history">最近行程</button><span class="status-dot">服务在线</span></nav>
+    <div class="auth-area" id="auth-area">
+      <button class="auth-btn ghost" id="auth-login">登录</button>
+      <button class="auth-btn primary-sm" id="auth-register">注册</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="landing" class="view active">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR JOURNEY, BEAUTIFULLY PLANNED</p>
+        <h1>旅途星辰</h1>
+        <p class="lead">让每一次出发，都有清晰的方向和恰到好处的惊喜。</p>
+        <button class="primary large" data-scroll="planner">开始规划 <span>↗</span></button>
+      </div>
+      <div class="scroll-cue"><span></span>向下探索</div>
+    </section>
+
+    <section id="planner" class="planner-section">
+      <div class="section-heading"><p class="eyebrow">PLAN YOUR ESCAPE</p><h2>下一站，想去哪里？</h2><p>告诉我们时间与偏好，几秒钟获得一份松弛、清晰的旅行计划。</p></div>
+      <form id="trip-form" class="planner-grid">
+        <div class="form-main">
+          <label class="field wide"><span>目的地</span><div class="input-wrap"><i>⌖</i><input id="destination" name="destination" required maxlength="60" placeholder="输入城市，例如：杭州" autocomplete="off"></div></label>
+          <div class="two-col">
+            <label class="field"><span>出发日期</span><input id="startDate" name="startDate" type="date" required></label>
+            <label class="field"><span>同行人数</span><div class="stepper"><button type="button" data-travelers="-1" aria-label="减少人数">−</button><output id="travelers-output">2 人</output><button type="button" data-travelers="1" aria-label="增加人数">＋</button></div><input id="travelers" name="travelers" type="hidden" value="2"></label>
+          </div>
+          <label class="field wide"><span>旅行天数</span><div class="stepper"><button type="button" data-step="-1" aria-label="减少一天">−</button><output id="days-output">3 天</output><button type="button" data-step="1" aria-label="增加一天">＋</button></div><input id="travelDays" name="travelDays" type="hidden" value="3"></label>
+          <fieldset><legend>旅行偏好 <small>可多选</small></legend><div class="chips" id="preferences">
+            <label><input type="checkbox" name="interests" value="历史人文" checked><span>◈ 历史人文</span></label><label><input type="checkbox" name="interests" value="自然风光"><span>⌁ 自然风光</span></label><label><input type="checkbox" name="interests" value="当地美食" checked><span>♨ 当地美食</span></label><label><input type="checkbox" name="interests" value="亲子体验"><span>☼ 亲子体验</span></label><label><input type="checkbox" name="interests" value="摄影漫步"><span>◎ 摄影漫步</span></label>
+          </div></fieldset>
+          <label class="field"><span>补充需求 <small>可选</small></span><textarea id="requirements" name="requirements" maxlength="300" placeholder="例如：带父母出行，少走路；想安排一个安静的下午……"></textarea></label>
+        </div>
+        <aside class="form-side">
+          <div><h3>如何到达</h3><select id="arrivalTransport"><option value="PUBLIC">公共交通</option><option value="SELF_DRIVE">自驾到达</option></select></div>
+          <div><h3>到达后如何游览</h3><select id="localTransport"><option value="FLEXIBLE">灵活选择</option><option value="DRIVE">继续开车</option><option value="PUBLIC">停车换乘</option></select></div>
+          <div><h3>旅行节奏</h3><div class="segments" id="pace"><button type="button" data-pace="轻松">轻松</button><button type="button" class="selected" data-pace="适中">适中</button><button type="button" data-pace="充实">充实</button></div></div>
+          <div><h3>住宿偏好</h3><select id="accommodation"><option>舒适型</option><option>精品民宿</option><option>经济型</option><option>高端型</option></select></div>
+          <div><h3>预算档位</h3><div class="segments" id="budget"><button type="button" data-budget="经济">经济</button><button type="button" class="selected" data-budget="舒适">舒适</button><button type="button" data-budget="品质">品质</button></div></div>
+          <div class="promise"><span>✦</span><p><b>少一点赶路，多一点抵达</b><br>路线会兼顾距离、节奏与每天的体验主题。</p></div>
+          <button class="primary submit" type="submit">生成我的旅行计划 <span>→</span></button>
+        </aside>
+      </form>
+      <section class="history-block" id="history-block"><div class="history-title"><div><p class="eyebrow">RECENT JOURNEYS</p><h2>最近的旅行</h2></div><button class="icon-button" id="refresh-history" title="刷新">↻</button></div><div id="history-list" class="history-list"><p class="empty">生成第一份行程后，它会出现在这里。</p></div></section>
+    </section>
+
+    <section id="loading" class="view loading-view">
+      <div class="orbit"><span></span><b>✦</b></div><p class="eyebrow">CRAFTING YOUR JOURNEY</p><h2 id="progress-message">正在理解你的旅行偏好...</h2><div class="progress"><i id="progress-bar"></i></div><strong id="progress-value">5%</strong><p>正在让路线更顺、体验更从容</p>
+    </section>
+
+    <section id="result" class="view result-view">
+      <div class="result-hero"><div class="result-photo"></div><div class="result-overlay"></div><button class="back-button" data-action="home">← 重新规划</button><div class="result-actions"><button id="refine-plan" title="对结果不满意？让 AI 换一版安排">⟳ 不满意？换一版</button><div class="export-wrap"><button id="export-plan" title="导出行程单">↓ 导出</button><div id="export-menu" class="export-menu" hidden><button data-format="pdf"><b>PDF 行程单</b><small>适合打印、转发存档</small></button><button data-format="png"><b>PNG 长图</b><small>整份行程拼成一张图</small></button></div></div></div><div class="result-title"><p class="eyebrow">YOUR CURATED JOURNEY</p><h1 id="result-city">杭州</h1><p id="result-meta"></p><p id="result-summary"></p></div></div>
+      <div class="result-body">
+        <aside class="result-nav"><p>行程目录</p><div id="day-nav"></div><button data-jump="budget-card">预算概览</button><button data-jump="stay" id="nav-stay">酒店推荐</button><button data-jump="tips">出行建议</button></aside>
+        <div class="result-content">
+          <section id="budget-card" class="budget-card"><div><p class="eyebrow">ESTIMATED BUDGET</p><h2>预算概览</h2><p>按当前偏好估算，实际价格以出发时为准。</p></div><div id="budget-details" class="budget-details"></div><div class="budget-total"><span>预计总计</span><strong id="budget-total">¥ 0</strong><small id="budget-per">按同行人数合计</small></div></section>
+          <section id="stay" class="stay-card" hidden><div class="stay-photo"><img id="stay-img" alt="" onerror="this.hidden=true"><b id="stay-rating" class="stay-rating"></b></div><div class="stay-info"><p class="eyebrow">WHERE TO STAY</p><h2>酒店推荐</h2><h3 id="stay-name"></h3><p id="stay-note" class="stay-note"></p><p id="stay-address" class="stay-address"></p><p id="stay-price" class="stay-price"></p><a id="stay-link" class="nav-link" target="_blank" rel="noopener noreferrer">在高德地图中查看 →</a></div></section>
+          <div id="days-container"></div>
+          <section id="tips" class="tips"><p class="eyebrow">GOOD TO KNOW</p><h2>出发前的小提醒</h2><div id="tips-list"></div></section>
+        </div>
+      </div>
+      <button id="chat-toggle" class="chat-toggle" aria-label="打开行程问答" title="行程问答">✦</button>
+      <aside id="chat-panel" class="chat-panel"><header><div><span>✦</span><p><b>行程助手</b><small>基于当前计划回答</small></p></div><button id="chat-close" aria-label="关闭">×</button></header><div id="chat-messages" class="chat-messages"><p class="bot">计划已经准备好了。想调整预算、节奏，或者问问下雨天怎么安排？</p></div><form id="chat-form"><input id="chat-input" maxlength="300" placeholder="输入你的问题…" required><button aria-label="发送">↑</button></form></aside>
+    </section>
+  </main>
+  <div id="refine-modal" class="refine-modal" hidden>
+    <div class="refine-card" role="dialog" aria-modal="true" aria-labelledby="refine-title">
+      <header><div><p class="eyebrow">REFINE THIS JOURNEY</p><h2 id="refine-title">这版哪里不满意？</h2></div><button id="refine-close" class="refine-x" aria-label="关闭">×</button></header>
+      <div class="refine-section"><h3>要重排的日期</h3><div id="refine-days" class="refine-chips"></div><small>选「整份重排」会换一批全新地点；只点某天则保留其余天的安排。</small></div>
+      <div class="refine-section"><h3>不满意的方面</h3><div id="refine-types" class="refine-chips"><button type="button" data-type="景点">景点</button><button type="button" data-type="餐饮">餐饮</button><button type="button" data-type="交通">交通</button><button type="button" data-type="费用">费用</button><button type="button" data-type="时间">时间</button></div></div>
+      <div class="refine-section"><h3>补充说明</h3><textarea id="refine-text" maxlength="500" rows="3" placeholder="例如：想吃本地特色、少走路、把博物馆换成户外景点…"></textarea></div>
+      <footer><button id="refine-cancel" class="refine-ghost">取消</button><button id="refine-submit" class="primary">重新生成 <span>→</span></button></footer>
+    </div>
+  </div>
+  <div id="auth-modal" class="refine-modal" hidden>
+    <div class="refine-card auth-card" role="dialog" aria-modal="true">
+      <header><div><p class="eyebrow">WELCOME TO TRIPWISE</p><h2 id="auth-title">登录</h2></div><button id="auth-close" class="refine-x" aria-label="关闭">×</button></header>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-tab="login">登录</button>
+        <button type="button" class="auth-tab" data-tab="register">注册账号</button>
+      </div>
+      <div id="auth-error" hidden class="auth-error"></div>
+      <form id="auth-form" autocomplete="off">
+        <div class="auth-field"><label>用户名</label><input id="auth-username" required maxlength="20" placeholder="3-20 位字母、数字或下划线"></div>
+        <div class="auth-field"><label>密码</label><input id="auth-password" type="password" required minlength="6" maxlength="72" placeholder="6 位以上"></div>
+        <footer><button id="auth-cancel" type="button" class="refine-ghost">取消</button><button id="auth-submit" type="submit" class="primary">登录 <span>→</span></button></footer>
+      </form>
+    </div>
+  </div>
+  <div id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="/app.js?v=27"></script>
+</body>
+</html>

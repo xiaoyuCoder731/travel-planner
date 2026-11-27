@@ -1,0 +1,1 @@
+.spot-placeholder{display:grid;place-items:center;min-height:210px;background:radial-gradient(circle at 35% 30%,#33453d,#18201d 55%,#101413);color:var(--gold);font-size:42px}.nav-link{display:inline-block;color:var(--gold2);font-size:12px;margin-top:10px;text-decoration:none}.nav-link:hover{text-decoration:underline}@media(max-width:600px){.spot-placeholder{min-height:170px}}

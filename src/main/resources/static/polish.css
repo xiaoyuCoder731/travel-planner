@@ -1,0 +1,46 @@
+.result-actions{position:absolute;z-index:3;right:5vw;top:88px;display:flex;gap:8px}.result-actions button{border:1px solid #ffffff45;background:#10131299;color:#eee;padding:9px 13px;backdrop-filter:blur(8px)}.result-actions button:hover{border-color:var(--gold);color:var(--gold2)}.history-card{position:relative}.history-card-main{border:0;background:none;color:inherit;text-align:left;width:100%;padding:0}.history-delete{position:absolute;right:10px;top:10px;width:28px;height:28px;border:0;background:#252a28;color:#8d918e;opacity:0}.history-card:hover .history-delete{opacity:1}.history-delete:hover{color:#fff;background:#6e3f3f}.map-panel small{position:absolute;left:18px;bottom:42px;color:#78807b;font-size:9px}.map-point{position:absolute;width:26px;height:26px;margin:-13px;border:2px solid #171a18;border-radius:50%;background:var(--gold);color:#111;font:700 10px var(--sans);display:grid;place-items:center;z-index:2;text-decoration:none;box-shadow:0 3px 12px #0008}.map-point:hover{transform:scale(1.15);background:var(--gold2)}.map-route{position:absolute;height:1px;background:#c6a76a99;transform-origin:left center}.chat-panel form button:disabled,.submit:disabled{opacity:.55;cursor:wait}
+
+.bot.markdown p,.bot.markdown ul,.bot.markdown ol,.bot.markdown h1,.bot.markdown h2,.bot.markdown h3,.bot.markdown h4,.bot.markdown blockquote{margin:0 0 8px 0}
+.bot.markdown p:last-child,.bot.markdown ul:last-child,.bot.markdown ol:last-child{margin-bottom:0}
+.bot.markdown strong{color:#e8d9a8;font-weight:600}
+.bot.markdown em{color:#d4c69a;font-style:italic}
+.bot.markdown ul,.bot.markdown ol{padding-left:18px}
+.bot.markdown ul li{list-style:disc}
+.bot.markdown ol li{list-style:decimal}
+.bot.markdown li{margin:2px 0}
+.bot.markdown code{background:#2a2f2d;color:#c8b070;padding:1px 5px;border-radius:3px;font-size:11px}
+.bot.markdown pre{background:#1a1e1d;border:1px solid #2e3331;padding:10px;border-radius:4px;overflow-x:auto}
+.bot.markdown pre code{background:none;padding:0}
+.bot.markdown h1,.bot.markdown h2,.bot.markdown h3,.bot.markdown h4{color:#e8d9a8;font-weight:600;line-height:1.4}
+.bot.markdown h3{font-size:13px}
+.bot.markdown blockquote{border-left:2px solid #c8b07055;padding-left:10px;color:#9aa59b}
+.bot.markdown hr{border:0;border-top:1px solid #2e3331;margin:10px 0}
+.bot.markdown a{color:#c8b070;text-decoration:underline}
+
+/* ===== µÇÂ¼ / ×¢²á UI ===== */
+.topbar{position:relative}
+.auth-area{display:flex;align-items:center;gap:10px;margin-left:auto}
+.auth-btn{padding:6px 16px;border-radius:3px;font-size:12px;font-weight:500;cursor:pointer;transition:.2s}
+.auth-btn.ghost{border:1px solid #3a3d3b;background:none;color:#c8c6c0}
+.auth-btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.auth-btn.primary-sm{border:1px solid var(--gold);background:var(--gold);color:#141414}
+.auth-btn.primary-sm:hover{background:#d4b470}
+.auth-btn.ghost-sm{border:0;background:none;color:#aaa;font-size:11px;padding:4px 8px;cursor:pointer}
+.auth-btn.ghost-sm:hover{color:#fff}
+.auth-user{display:flex;align-items:center;gap:12px}
+.auth-user span{color:#c8b070;font-size:12px}
+.auth-card{max-width:400px;width:100%}
+.auth-card form{padding:0 32px 24px}
+.auth-tabs{display:flex;border-bottom:1px solid #2c2f2e;margin-bottom:20px}
+.auth-tab{flex:1;background:none;border:0;color:#6e736f;padding:12px 0;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;transition:.2s}
+.auth-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.auth-field{margin-bottom:14px}
+.auth-field label{display:block;color:#7a7f7a;font-size:11px;margin-bottom:6px;letter-spacing:1px}
+.auth-field input{width:100%;border:1px solid #2e3230;background:#151817;color:#ddd;padding:11px 14px;border-radius:3px;font-size:13px;outline:none;transition:.2s}
+.auth-field input:focus{border-color:var(--gold);background:#1a1e1d}
+.auth-error{background:#3a2020;border:1px solid #4a2a2a;color:#e89090;padding:10px 12px;border-radius:3px;font-size:12px;margin-bottom:14px}
+.refine-card.auth-card footer{border-top:1px solid #2c2f2e;margin-top:4px;padding-top:16px}
+
+.history-login-prompt{text-align:center;padding:40px 20px;border:1px dashed #3a3d3b;border-radius:4px;background:#121516}
+.history-login-prompt .empty{margin-bottom:16px}
+.history-login-prompt button{border:1px solid var(--gold);background:var(--gold);color:#141414;padding:8px 22px;border-radius:3px;font-size:12px;font-weight:500;cursor:pointer}

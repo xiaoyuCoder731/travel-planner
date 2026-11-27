@@ -1,0 +1,134 @@
+.nav-link{display:inline-block;margin-top:8px;color:#e3a74c;font-size:12px}
+
+/* Refined itinerary layout */
+.day-section{padding:30px;border:1px solid #252b2d;border-radius:18px;background:linear-gradient(145deg,#111617,#0e1213);box-shadow:0 18px 55px #0003}
+.day-header{padding-bottom:22px;border-bottom:1px solid #283033}.day-header>div{min-width:0;flex:1}.day-header h2{font-size:clamp(25px,3vw,34px)}.day-number{min-width:72px}.weather{padding:8px 12px;border:1px solid #34403b;border-radius:999px;background:#17201d}
+.itinerary-heading{margin-top:34px!important;font-size:15px!important}.itinerary-heading:before{content:'';width:4px;height:18px;border-radius:4px;background:#c6a76a}.spot-card{box-shadow:0 12px 30px #0003;transition:transform .2s,border-color .2s}.spot-card:hover{transform:translateY(-2px);border-color:#655537}.spot-card-title{min-height:48px;display:flex!important;align-items:center!important}.spot-photo{aspect-ratio:16/9!important}.spot-info{padding:13px 16px 18px!important}.spot-info>p{margin:8px 0}
+.nav-link{text-decoration:none}.nav-link:hover{color:#f1d697}
+@media(max-width:1050px){.day-section{padding:24px}.timeline{grid-template-columns:1fr!important}.venue-content{grid-template-columns:minmax(0,1fr) 180px}.meal-row{grid-template-columns:82px minmax(0,1fr) 120px}.meal-thumb{width:100px;height:74px}}
+@media(max-width:720px){.day-section{padding:18px 14px;border-radius:12px}.day-header{display:grid!important;grid-template-columns:58px 1fr}.day-number{min-width:0;font-size:42px!important}.weather{grid-column:1/-1;margin:0!important;justify-self:start}.venue-banner{align-items:flex-start}.venue-banner h4{font-size:16px}.venue-content{grid-template-columns:1fr}.venue-details{grid-template-columns:1fr}.venue-details p:nth-child(3){grid-column:auto}.venue-thumb{height:180px}.meal-row{grid-template-columns:66px minmax(0,1fr)}.meal-label{padding:10px 8px}.meal-main{padding:14px}.meal-title{align-items:flex-start;flex-direction:column;gap:4px}.meal-thumb{display:none}.itinerary-heading{margin-top:28px!important}}
+
+/* 分段时间轴：早餐 / 景点 N / 午餐 / 晚餐（照搬 TripStar day-flow） */
+.day-flow{position:relative;margin-top:26px}
+.day-flow:before{content:'';position:absolute;left:55px;top:18px;bottom:18px;width:1px;background:#2c3335}
+.flow-item{position:relative;display:grid;grid-template-columns:82px minmax(0,1fr);gap:18px;margin-bottom:20px}
+.flow-item:before{content:'';position:absolute;left:50px;top:20px;width:11px;height:11px;border:3px solid #101516;border-radius:50%;background:#c6a76a;z-index:2}
+.flow-label{padding-top:17px;color:#b49a66;font-size:12px;font-weight:700;letter-spacing:1px;white-space:nowrap}
+.flow-body{min-width:0}
+.meal-flow .spot-card{border-color:#4a3b26}
+.meal-flow .spot-photo{aspect-ratio:21/9!important}
+@media(max-width:800px){.day-flow:before{left:5px}.flow-item{grid-template-columns:1fr;padding-left:24px;gap:6px}.flow-item:before{left:0;top:22px}.flow-label{padding-top:0}}
+.day-flow{position:relative;margin-top:26px}.day-flow:before{content:'';position:absolute;left:55px;top:18px;bottom:18px;width:1px;background:#303839}.flow-item{position:relative;display:grid;grid-template-columns:82px minmax(0,1fr);gap:18px;margin-bottom:18px}.flow-item:before{content:'';position:absolute;left:50px;top:20px;width:11px;height:11px;border:3px solid #101516;border-radius:50%;background:#c6a76a;z-index:2}.flow-label{padding-top:17px;color:#b49a66;font-size:11px}.flow-body{min-width:0}.flow-item .spot-card{display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;min-height:180px;margin:0!important;border-radius:14px}.flow-item .spot-card-title{grid-column:2;grid-row:1;padding:18px 20px 0!important;background:none!important;font-size:20px!important}.flow-item .spot-photo{grid-column:1;grid-row:1/3;aspect-ratio:auto!important;height:100%;min-height:180px;margin:0!important;border-radius:0!important}.flow-item .spot-info{grid-column:2;grid-row:2;padding:6px 20px 18px!important}.flow-item .spot-info .detail-row,.flow-item .spot-info .reservation-note,.flow-item .spot-info .tip{display:none}.flow-item .spot-info p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:8px 0}.flow-item .meal-row{grid-template-columns:96px minmax(0,1fr) 150px;border:1px solid #293235;border-radius:12px}.transport-leg{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 0 14px 2px;padding:9px 16px;border:1px dashed #3a4144;border-radius:14px;background:#131819;font-size:12px;color:#a7a49e;line-height:1.55}.transport-leg b{color:#c6a76a;font-weight:700;flex:none}.transport-leg span{min-width:0;word-break:break-word}.transport-leg em{font-style:normal;color:#e3a74c;font-weight:700;flex:none;align-self:flex-start;margin-top:3px}
+.spot-photo img[hidden]{display:none!important}
+@media(max-width:800px){.day-flow:before{left:5px}.flow-item{grid-template-columns:1fr;padding-left:22px;gap:5px}.flow-item:before{left:0}.flow-label{padding-top:0}.flow-item .spot-card{grid-template-columns:1fr!important}.flow-item .spot-photo{grid-column:1;grid-row:1;height:190px}.flow-item .spot-card-title{grid-column:1;grid-row:2;padding:14px 15px 0!important}.flow-item .spot-info{grid-column:1;grid-row:3;padding:6px 15px 15px!important}.flow-item .meal-row{grid-template-columns:66px minmax(0,1fr)}.flow-item .meal-thumb{display:none}}
+.spot-photo img[hidden]{display:none!important}
+.spot-photo{position:relative}
+.spot-photo .source-tag{position:absolute;right:8px;bottom:8px;padding:3px 8px;border-radius:4px;background:#111c;color:#cfc9bd;font-size:9px;letter-spacing:1px}
+.spot-photo .spot-index{position:absolute;left:12px;top:12px;min-width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#171717;font-size:14px;font-weight:700}
+
+/* 住宿推荐卡 */
+.stay-card[hidden]{display:none!important}
+.stay-card{display:grid;grid-template-columns:300px 1fr;gap:26px;margin:26px 0;padding:22px;border:1px solid #2b3134;border-radius:16px;background:linear-gradient(160deg,#121618,#0e1112)}
+.stay-photo{position:relative;border-radius:12px;overflow:hidden;background:#161b1d;min-height:190px;display:grid;place-items:center}
+.stay-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.stay-rating{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:99px;background:#111c;color:#e8cf9a;font-size:11px;letter-spacing:.5px}
+.stay-info h2{font-family:"Playfair Display",serif;font-size:30px;color:#f0ede6;margin:2px 0 10px}
+.stay-info h3{font-size:18px;color:#e8cf9a;margin:0 0 8px;font-weight:600}
+.stay-note,.stay-address{color:#a7a49e;font-size:13px;margin:0 0 6px;line-height:1.6}
+.stay-price{color:#e3a74c;font-size:13px;font-weight:600;margin:6px 0 10px}
+.stay-card .nav-link{font-size:13px}
+@media (max-width:900px){.stay-card{grid-template-columns:1fr}}
+
+/* 每日住宿卡（跟在当天最后一个环节之后） */
+.day-stay{grid-template-columns:220px minmax(0,1fr);gap:18px;margin:0;padding:16px 18px;border-color:#4a3b26;background:linear-gradient(150deg,#141a1b,#10151a);box-shadow:0 12px 30px #0003}
+.day-stay .stay-photo{min-height:150px}
+.day-stay .stay-info h3{font-size:17px;margin:0 0 6px}
+.day-stay .stay-note,.day-stay .stay-address{font-size:12px}
+.day-stay .stay-price{margin:6px 0 8px}
+.stay-placeholder{display:grid;place-items:center;height:100%;min-height:130px;color:var(--gold);font-size:26px}
+@media(max-width:800px){.day-stay{grid-template-columns:1fr}.day-stay .stay-photo{min-height:170px}}
+
+/* 导出格式选择菜单（PDF / PNG） */
+.export-wrap{position:relative}
+.export-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:180px;padding:6px;border:1px solid #3a302b;border-radius:12px;background:#171b1e;box-shadow:0 16px 40px #0009;z-index:9}
+.export-menu[hidden]{display:none}
+.export-menu button{display:block;width:100%;padding:9px 12px;margin:0;border:0;border-radius:8px;background:none;color:#f0e7e3;text-align:left;cursor:pointer}
+.export-menu button:hover{background:#241d16}
+.export-menu b{display:block;font-size:13px;font-weight:600;color:#f0e7e3}
+.export-menu button:hover b{color:#e3a74c}
+.export-menu small{display:block;margin-top:2px;font-size:10px;color:#a8afab}
+
+
+/* 预算概览 · 分类占比条 */
+.budget-card{grid-template-columns:1fr 1.5fr auto!important}
+.budget-details{display:grid;grid-template-columns:1fr!important;gap:20px;align-content:center}
+.budget-row{display:grid;grid-template-columns:36px 1fr auto;grid-template-rows:auto auto;gap:4px 14px;align-items:center}
+.budget-row .b-ico{grid-row:1/3;width:36px;height:36px;display:grid;place-items:center;border:1px solid #3a302b;border-radius:10px;background:linear-gradient(150deg,#1c1712,#14110c);color:#e3a74c;font-size:14px}
+.budget-row .b-name{grid-column:2;justify-self:start;border:0;padding:0;background:none;color:#e8e3da;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap}
+.budget-row .b-bar{grid-column:2;grid-row:2;display:flex;align-items:center;gap:10px;border:0;padding:0;background:none}
+.budget-row .b-track{display:block;flex:1;height:4px;border-radius:99px;background:#39423f;overflow:hidden}
+.budget-row .b-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8a6f3c,#e3c27e);transition:width .6s ease}
+.budget-row .b-bar small{flex:none;color:#78807b;font-size:10px;letter-spacing:.5px}
+.budget-row em{grid-column:3;grid-row:1/3;align-self:center;font-style:normal;color:#e3a74c;font-size:13px;font-weight:700;min-width:56px;text-align:right;white-space:nowrap}
+.budget-total strong{font-size:36px;letter-spacing:1px}
+.budget-total small{margin-top:2px}
+@media(max-width:900px){.budget-card{grid-template-columns:1fr!important}.budget-row em{min-width:48px}}
+
+/* 每日小地图（放在每天行程上方，只画当天点位）+ 图例 */
+.map-col{min-width:0;margin-bottom:14px}
+.day-map{height:240px}
+.map-points-layer{position:absolute;inset:0}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;border:1px solid #252b2d;border-radius:12px;background:#101516;font-size:10px;color:#9ba19b}
+.map-legend span{display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map-legend i{flex:none;font-style:normal;min-width:16px;height:16px;padding:0 2px;border-radius:50%;background:var(--gold,#c6a76a);color:#111;display:grid;place-items:center;font-size:9px;font-weight:700}
+.map-legend .lg-hotel i{background:#2c2f2c;color:#e8d9b0;border:1px solid #5a4a2c}
+.map-point.hotel{background:#2c2f2c;color:#e8d9b0;border-color:#5a4a2c;font-size:11px}
+.map-point.hotel:hover{background:#4a3b26;color:#f1d697}
+
+/* 每日速览条（悬浮在每天行程卡片上方，只统计当天，含住宿费） */
+.day-glance{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-bottom:14px;padding:13px 18px;border:1px solid #2b3134;border-left:2px solid #c6a76a;border-radius:12px;background:#101516}
+.day-glance small{flex:none;color:#b49a66;font-size:10px;font-weight:700;letter-spacing:2.5px}
+.day-glance b{font:600 15px/1.4 var(--serif);color:#f0e7e3;white-space:nowrap}
+.day-glance span{min-width:0;color:#8f968f;font-size:11px}
+.day-glance em{margin-left:auto;flex:none;padding-left:16px;color:#e3c27e;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}
+.day-glance em:before{content:'⟡ ';color:#8a6f3c}
+
+/* ===== 不满意？重新生成 弹层 ===== */
+#refine-plan{display:inline-flex;align-items:center;gap:6px}
+.refine-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;background:rgba(4,7,8,.72);backdrop-filter:blur(6px)}
+.refine-modal[hidden]{display:none}
+.refine-card{width:min(560px,100%);max-height:88vh;overflow:auto;padding:26px 28px 22px;border:1px solid #333a3c;border-radius:18px;background:linear-gradient(160deg,#171d1f,#101516);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.refine-card header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.refine-card h2{margin:4px 0 0;font-family:"Noto Serif SC",serif;font-size:22px;font-weight:600;color:#f1ece1}
+.refine-x{width:30px;height:30px;border:1px solid #333a3c;border-radius:50%;background:none;color:#9ba19b;font-size:16px;line-height:1;cursor:pointer}
+.refine-x:hover{color:#e3a74c;border-color:#5a4a2c}
+.refine-section{margin-bottom:20px}
+.refine-section h3{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#c9c2b2}
+.refine-section small{display:block;margin-top:9px;font-size:11px;color:#79807b;line-height:1.5}
+.refine-chips{display:flex;flex-wrap:wrap;gap:8px}
+.refine-chips button{padding:7px 13px;border:1px solid #333a3c;border-radius:99px;background:#141a1c;color:#b9bfb8;font-size:12px;cursor:pointer;transition:.18s}
+.refine-chips button:hover{border-color:#5a4a2c;color:#e3c27e}
+.refine-chips button.selected{border-color:#c6a76a;background:rgba(198,167,106,.14);color:#f0d79b}
+#refine-text{width:100%;padding:11px 13px;border:1px solid #333a3c;border-radius:10px;background:#11171a;color:#e8e3da;font:inherit;font-size:13px;line-height:1.6;resize:vertical}
+#refine-text:focus{outline:none;border-color:#8a6f3c}
+.refine-card footer{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.refine-ghost{padding:10px 18px;border:1px solid #333a3c;border-radius:99px;background:none;color:#b9bfb8;font-size:13px;cursor:pointer}
+.refine-ghost:hover{border-color:#5a4a2c;color:#e3c27e}
+#refine-submit{padding:10px 22px;border:0;border-radius:99px;background:linear-gradient(135deg,#c6a76a,#e3c27e);color:#171410;font-size:13px;font-weight:700;cursor:pointer}
+#refine-submit:disabled{opacity:.6;cursor:default}
+@media(max-width:640px){.refine-card{padding:20px 18px 16px}.refine-card h2{font-size:19px}}
+
+/* ===== 视图切换：首页/规划表单只在 landing 出现，结果页从首屏开始 ===== */
+#landing[hidden]{display:none!important}
+#landing{display:none}
+#landing.active{display:block}
+.planner-section[hidden]{display:none!important}
+
+/* ===== 历史行程：收藏（置顶）按钮 ===== */
+.history-card.is-fav{border-color:#5a4a2c}
+.history-fav{position:absolute;right:44px;top:10px;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:#232826;color:#8d918e;font-size:13px;line-height:1;cursor:pointer;opacity:0;transition:.18s}
+.history-card:hover .history-fav,.history-fav.on{opacity:1}
+.history-fav:hover{color:#f1d697}
+.history-fav.on{background:#241d16;color:#e3c27e}
+.history-fav:disabled{opacity:.5;cursor:default}
+@media(hover:none){.history-fav{opacity:1}}
