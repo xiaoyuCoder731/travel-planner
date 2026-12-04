@@ -1,5 +1,5 @@
 server:
-  port: 8081
+  port: ${PORT:8081}
   servlet:
     encoding:
       charset: UTF-8
@@ -8,12 +8,13 @@ server:
       cookie:
         http-only: true
         same-site: lax
+        secure: ${SESSION_SECURE:false}
 spring:
   datasource:
-    url: jdbc:h2:file:./data/travel;AUTO_SERVER=TRUE
-    username: sa
-    password:
-    driver-class-name: org.h2.Driver
+    url: ${DATABASE_URL:jdbc:h2:file:./data/travel;AUTO_SERVER=TRUE}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:}
+    driver-class-name: ${DATABASE_DRIVER:org.h2.Driver}
   h2:
     console:
       enabled: true
@@ -21,6 +22,9 @@ spring:
     hibernate:
       ddl-auto: update
     open-in-view: false
+    properties:
+      hibernate:
+        dialect: ${DATABASE_DIALECT:org.hibernate.dialect.H2Dialect}
   web:
     resources:
       cache:
@@ -28,14 +32,14 @@ spring:
           no-cache: true
 app:
   qweather:
-    host: https://n33qqu9hk2.re.qweatherapi.com
-    key: b86501a0b1584bb284797332e69921a4
+    host: ${QWEATHER_HOST:https://n33qqu9hk2.re.qweatherapi.com}
+    key: ${QWEATHER_KEY:b86501a0b1584bb284797332e69921a4}
   amap:
-    base-url: https://restapi.amap.com
-    key: 7c0b03d032e07d85e5df9e9222123be1
+    base-url: ${AMAP_BASE_URL:https://restapi.amap.com}
+    key: ${AMAP_KEY:7c0b03d032e07d85e5df9e9222123be1}
   ai:
     enabled: true
     base-url: ${AI_BASE_URL:https://api.siliconflow.cn/v1}
-    api-key: sk-laonnkoynaewzodzoyipqpmfeyyhkcjtdozdthbhcxjfasoy
+    api-key: ${AI_API_KEY:sk-laonnkoynaewzodzoyipqpmfeyyhkcjtdozdthbhcxjfasoy}
     model: ${AI_MODEL:deepseek-ai/DeepSeek-V3.2}
     timeout-seconds: ${AI_TIMEOUT_SECONDS:180}

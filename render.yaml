@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: travel-planner
+    runtime: java
+    buildCommand: mvn -B clean package -DskipTests
+    startCommand: java -jar target/travel-ai-planner2-0.2.0-SNAPSHOT.jar
+    envVars:
+      - key: SESSION_SECURE
+        value: "true"
+      - key: DATABASE_URL
+        value: "jdbc:h2:file:/data/travel;AUTO_SERVER=TRUE"
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
