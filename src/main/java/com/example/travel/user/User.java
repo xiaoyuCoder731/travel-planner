@@ -12,7 +12,11 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "app_user", uniqueConstraints = @UniqueConstraint(columnNames = "username"))
 public class User {
-    public static final String GUEST_USERNAME = "guest";
+    public static final String ANON_PREFIX = "anon-";
+
+    public boolean isAnonymous() {
+        return username != null && username.startsWith(ANON_PREFIX);
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

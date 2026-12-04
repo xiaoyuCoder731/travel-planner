@@ -62,12 +62,15 @@ public class AuthController {
         return profile(user);
     }
 
-    /** 返回当前登录用户资料（仅 id 与 username，不回传密码）。 */
+    /** 返回当前登录用户资料（仅 id 与 username，不回传密码）；访客会话返回 401。 */
     @GetMapping("/me")
     public Map<String, Object> me(HttpSession session) {
         Object id = session.getAttribute(USER_ID);
         if (id == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "请先登录");
-        return profile(users.findById((Long) id).orElseThrow());
+        User user = users.findById((Long) id).orElseThrow();
+        if (GuestSessionFilter.GUEST_USERNAME.equals(user.getUsername()))
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "请先登录");
+        return profile(user);
     }
 
     /** 销毁会话；下次请求会被 {@link GuestSessionFilter} 自动绑定回 guest 账号。 */

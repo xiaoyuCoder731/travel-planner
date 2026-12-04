@@ -10,11 +10,13 @@ server:
         same-site: lax
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/data?serverTimezone=Asia/Shanghai&useSSL=false
-    username: root
-    password: root
-    # driver-class-name 省略：Spring Boot 按 URL 前缀自动推断驱动
-    # （测试用 jdbc:h2:mem: 自动走 H2，避免 MySQL 驱动连 H2 导致方言推断失败）
+    url: jdbc:h2:file:./data/travel;AUTO_SERVER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
   jpa:
     hibernate:
       ddl-auto: update

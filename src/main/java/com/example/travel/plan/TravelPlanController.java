@@ -66,9 +66,12 @@ public class TravelPlanController {
         session.setAttribute(AuthController.PENDING_PLAN_IDS, ids);
     }
 
-    /** 列出当前用户的全部攻略（不含完整行程体）。 */
+    /** 列出当前用户的全部攻略（不含完整行程体）；访客会话返回空列表。 */
     @GetMapping
     public List<PlanSummary> list(HttpSession session) {
+        if (Boolean.TRUE.equals(session.getAttribute(GuestSessionFilter.IS_GUEST))) {
+            return List.of();
+        }
         return service.list(userId(session));
     }
 

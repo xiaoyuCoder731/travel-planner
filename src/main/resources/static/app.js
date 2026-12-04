@@ -43,7 +43,7 @@ function renderAuthArea() {
   if (currentUser && currentUser.username !== "guest") {
     area.innerHTML = `<div class="auth-user"><span>你好，${esc(currentUser.username)}</span><button class="auth-btn ghost-sm" id="auth-logout">退出</button></div>`;
     $("#auth-logout").onclick = async () => {
-      try { await api("/api/auth/logout", { method: "POST" }); currentUser = null; renderAuthArea(); renderHistoryAccess(); toast("已退出登录"); }
+      try { await api("/api/auth/logout", { method: "POST" }); currentUser = null; renderAuthArea(); renderHistoryAccess(); await loadHistory(); toast("已退出登录"); }
       catch (e) { toast(e.message); }
     };
   } else {
