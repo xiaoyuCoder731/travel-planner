@@ -33,13 +33,13 @@ spring:
 app:
   qweather:
     host: ${QWEATHER_HOST:https://n33qqu9hk2.re.qweatherapi.com}
-    key: ${QWEATHER_KEY:b86501a0b1584bb284797332e69921a4}
+    key: ${QWEATHER_KEY:}
   amap:
     base-url: ${AMAP_BASE_URL:https://restapi.amap.com}
-    key: ${AMAP_KEY:7c0b03d032e07d85e5df9e9222123be1}
+    key: ${AMAP_KEY:}
   ai:
     enabled: true
     base-url: ${AI_BASE_URL:https://api.siliconflow.cn/v1}
-    api-key: ${AI_API_KEY:sk-laonnkoynaewzodzoyipqpmfeyyhkcjtdozdthbhcxjfasoy}
+    api-key: ${AI_API_KEY:}
     model: ${AI_MODEL:deepseek-ai/DeepSeek-V3.2}
     timeout-seconds: ${AI_TIMEOUT_SECONDS:180}
